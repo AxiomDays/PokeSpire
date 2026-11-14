@@ -158,11 +158,11 @@ function GameEvent({ changeStateFunc, player, deck, game, event, isPokeCenter, i
                             </div>
                             : (
                                 isPokeCenter ?
-                                    <div className="pokecenter-div col">
-                                        < div className="btn-row row">
-                                            <div className="event-option col-4" id={player.evo < 100 ? "faded" : ""} onClick={() => { evolve(player); pokecenterHeal() }}>Evolve Pokemon</div>
-                                            <div className="event-option col-4" onClick={() => { pokecenterHeal() }}>Heal Pokemon</div>
-                                            <div className="event-option col-4" onClick={() => { setDelList(true) }}>Delete Card</div>
+                                    <div className="pokecenter-div col-12 mt-4 p-3">
+                                        < div className="btn-row row d-flex justify-content-evenly">
+                                            <div className="event-option col-3" id={player.evo < 100 ? "faded" : ""} onClick={() => { evolve(player); pokecenterHeal() }}>Evolve Pokemon</div>
+                                            <div className="event-option col-3" onClick={() => { pokecenterHeal() }}>Heal Pokemon</div>
+                                            <div className="event-option col-3" onClick={() => { setDelList(true) }}>Delete Card</div>
                                             {/* <div className="event-option col-3" onClick={() => { setTypeList(true) }}>Change Card Type</div> */}
                                         </div>
                                     </div>

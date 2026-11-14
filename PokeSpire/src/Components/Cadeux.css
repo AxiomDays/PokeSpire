@@ -56,6 +56,10 @@
 .card-title {
     margin: 0;
     padding: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 1.1rem;
 }
 
 .top-row {

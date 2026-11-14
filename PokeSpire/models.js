@@ -431,7 +431,8 @@ export class GameController {
 				if (this.player.boosts.find((arr) => arr.includes("poison"))) {
 					let poisonSum = this.player.boosts.find((arr) => arr.includes("poison"))[1]
 					say(this.player.name, "is poisoned!");
-					this.player.take((this.player.DOTval / 5) * poisonSum);
+					this.DOTval = ((this.MaxHP / 200)) * (poisonSum)
+					this.take(this.DOTval);
 				}
 				this.player.OHP = 0;
 				this.player.tempSTR = 0;
@@ -914,7 +915,7 @@ export class Unit {
 		this.cardsPlayed = 0
 	}
 
-	heal(value, type) {
+	heal(value, type, pokecenter = false) {
 
 		value = Math.round(value);
 		if (type) {
@@ -930,11 +931,13 @@ export class Unit {
 		}
 
 		console.log(this.name + " healed for " + Math.round(value));
-		if (output != undefined) {
-			say(this.name, (" healed for " + Math.round(value) + ""))
+		if (!pokecenter) {
+			if (typeof output !== undefined) {
+				say(this.name, (" healed for " + Math.round(value) + ""))
+				this.doEffect()
+			}
 		}
 
-		this.doEffect()
 	}
 	OSheal(value, type) {
 
@@ -1205,7 +1208,7 @@ export class Player extends Unit {
 
 	pokeCenterHeal() {
 		let heal = (this.MaxHP * (getRandomNumber(30, 60) / 100))
-		this.heal(heal)
+		this.heal(heal, null, true)
 		this.damageHealed += heal
 		this.reset()
 		console.log("soft reset the player")

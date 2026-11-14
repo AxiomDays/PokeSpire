@@ -120,7 +120,7 @@ function App({ changeStateFunc, pokemon, deck, weather, game, map, turncounter }
 			isVictoryModal(false)
 			setOverKill(false)
 			setGoldreward(gReward * (Math.round(getRandomNumber(4, 10) / 5)))
-			pokemon.gold += goldReward
+			rewardGet(new Relic("gold", goldReward))
 			progress()
 		}, 300);
 	}
