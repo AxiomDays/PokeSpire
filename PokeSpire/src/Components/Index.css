@@ -131,11 +131,15 @@
         /* Middle Gap color & thickness */
         0 0 0 14px black;
     /* Outer Border color & thickness */
+}
 
+.data-button a {
+    text-decoration: none;
+    color: #6d2626;
 }
 
 .data-button:hover {
-    color: rgb(254, 252, 252);
+    color: rgb(254, 252, 252) !important;
     background-color: #26306D;
     transition-duration: 0.2s;
     transition-timing-function: ease-out;

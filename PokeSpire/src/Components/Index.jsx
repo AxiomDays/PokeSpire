@@ -102,9 +102,10 @@ function Index({ changeStateFunc, generate, png, typePNG, apiLoading, player, cu
                         </div>
 
                     </div>
-                    <div className="data-buttons-row row col-10">
+                    <div className="data-buttons-row row col-12">
                         <button type="button" className="data-button" data-bs-toggle="modal" data-bs-target="#guideModal"><span>GUIDE</span></button>
                         <button className="data-button" data-bs-toggle="modal" data-bs-target="#aboutModal"><span>ABOUT</span></button>
+                        <button className="data-button"> <a href="https://forms.gle/KQ8f6LnnzC5rMEhv5" target="_blank">REVIEW</a> </button>
                     </div>
                     <div className="modal modal-dialog-scrollable fade " id="guideModal" role="dialog">
                         <div className="modal-dialog modal-xl">
@@ -138,6 +139,8 @@ function Index({ changeStateFunc, generate, png, typePNG, apiLoading, player, cu
                                             From top to bottom; and left to right. <br />
 
                                             1. Pokepoint - Points spent to play a card. By default, the player starts with 5. Refills every turn. <br /><br />
+
+                                            1.5. Evo Ability - When your Evo Guage is above 50%, you can click here to spend it and access powerful Evo Abilities <br /><br />
 
                                             2. HP - If this is reduced to 0, you lose. <br /><br />
 

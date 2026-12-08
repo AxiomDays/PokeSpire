@@ -1242,19 +1242,17 @@ export class Enem extends Unit {
 
 	formulateRetaliate() {
 		let rand = Math.floor(getRandomNumber(0, this.movelist.length));
-		return this.movelist[rand]
+		const useUltimate = (this.internalTurnCount % 4 == 0 || this.internalTurnCount == 1) && this.ult;
+		return (useUltimate ? this.ult : this.movelist[rand])
 	}
 
 	retaliate(target) {
-		const useUltimate = (this.internalTurnCount % 4 == 0 || this.internalTurnCount == 1) && this.ult;
-		const selectedMove = useUltimate ? this.ult : this.startingMove;
-		const enemyskill = Array.isArray(selectedMove) ? selectedMove[0] : selectedMove;
+		const enemyskill = Array.isArray(this.startingMove) ? this.startingMove[0] : this.startingMove;
 		if (!enemyskill) {
 			console.error(`${this.name} has no enemy skill to use.`);
 			return;
 		}
-		this.doMove(enemyskill, target);
-		if (useUltimate) console.log("ult used");
+		this.doMove(enemyskill, target)
 		this.startingMove = this.formulateRetaliate()
 		this.internalTurnCount++
 	}
